@@ -1,0 +1,77 @@
+# Default configuration for uncertainty estimation experiments
+
+# Dataset configuration
+dataset:
+  name: "iris"  # Options: iris, synthetic
+  test_size: 0.2
+  val_size: 0.2
+  random_state: 42
+  scale_features: true
+
+# Synthetic data parameters (when dataset.name = "synthetic")
+synthetic:
+  n_samples: 1000
+  n_features: 10
+  n_classes: 3
+  n_informative: 5
+  noise: 0.1
+
+# Model configuration
+model:
+  type: "dropout"  # Options: dropout, ensemble, bayesian
+  hidden_dims: [64, 64]
+  dropout_rate: 0.2
+  activation: "relu"
+
+# Training configuration
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  optimizer: "adam"  # Options: adam, sgd
+  early_stopping_patience: 10
+
+# Uncertainty estimation configuration
+uncertainty:
+  mc_dropout:
+    n_samples: 100
+    dropout_rate: 0.2
+  
+  deep_ensemble:
+    n_models: 5
+    seeds: [42, 123, 456, 789, 999]
+  
+  temperature_scaling:
+    initial_temperature: 1.0
+    lr: 0.01
+    max_iter: 50
+
+# Evaluation configuration
+evaluation:
+  n_bins: 10
+  metrics:
+    - "accuracy"
+    - "ece"
+    - "brier_score"
+    - "nll"
+    - "uncertainty_calibration"
+
+# Output configuration
+output:
+  results_dir: "results"
+  assets_dir: "assets"
+  save_models: true
+  create_plots: true
+
+# Device configuration
+device:
+  prefer_cuda: true
+  prefer_mps: true  # Apple Silicon
+  fallback_cpu: true
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "experiment.log"
