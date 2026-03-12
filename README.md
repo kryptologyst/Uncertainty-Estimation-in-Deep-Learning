@@ -227,3 +227,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 3. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks.
 4. Kendall, A., & Gal, Y. (2017). What uncertainties do we need in bayesian deep learning for computer vision?
 # Uncertainty-Estimation-in-Deep-Learning
+# Uncertainty-Estimation-in-Deep-Learning
